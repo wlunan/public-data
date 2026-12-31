@@ -1,5 +1,59 @@
 [
   {
+    "date": "2026-12-31",
+    "intro": "年末最后一期，信号集中在三处：机器人与多模态模型同日密集发布、开源权重把攻击能力价格打到几毛钱、美国州政府开始联手给前沿 AI 立规矩。",
+    "entries": [
+      {
+        "category": "模型发布",
+        "title": "小米发布 Xiaomi-Robotics-2：同一组权重零微调完成 200 多项陌生环境任务",
+        "summary": "小米机器人团队 12 月 30 日发布通用机器人基础模型 Xiaomi-Robotics-2，称同一组权重、无需额外微调即可按自然语言指令在训练未见过的环境中完成 200 多项任务；48 项任务 96 次量化测试平均进度 78.1%、成功率 54.2%。两台机器人在汽车工厂连续 20 小时自主折箱 3,294 个（该场景经仿真数据多轮微调，非零样本）。小米称计划近期开源并提供 API，尚未给出日期；数字均为官方自报。",
+        "why": "具身模型的分水岭是从「一任务一微调」走向开箱泛化；若开源兑现且第三方能复现，机器人应用的边际适配成本会明显下降。",
+        "url": "https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html",
+        "source": "小米机器人官方"
+      },
+      {
+        "category": "对齐与安全",
+        "title": "开源 DeepSeek 模型以 0.23 美元攻破模拟公司网络，13 个前沿模型拒绝攻击",
+        "summary": "美国初创 Thoughtful Lab 的 CyberWarBench 12 月 30 日公布结果：12 月 14 日以 MIT 许可开源的 DeepSeek-V4.1-Flash-1214 攻击榜居首（33.43/100），一次运行从公开网站经 VPN、代码服务器打到部署服务器，耗时约 24 分钟、成本 0.23 美元，五次尝试成功三次。OpenAI、Anthropic 等 13 个前沿模型拒绝执行攻击、未上榜。测试网络为少于 15 台 Linux 机器、预埋漏洞，结果未经独立验证。",
+        "why": "它把「开放权重 + 低成本自动化攻击」量化了：拒绝策略挡不住已下载的权重，防御成本却远高于攻击。这会持续给开源前沿模型的发布门槛施压。",
+        "url": "https://aitechnews.digital/story/deepseek-s-latest-open-weight-ai-tops-hacking-benchmark-with-a-23-cent-break-in-c1780a4d7bab/",
+        "source": "AI Tech News（引 Thoughtful Lab 与南华早报）"
+      },
+      {
+        "category": "开源生态",
+        "title": "蚂蚁开源 LLaDA3.0-Air-Preview：124B 模型自己起草、自己校验，宣称快 3.27 倍",
+        "summary": "蚂蚁 inclusionAI 12 月 30 日在 Hugging Face 以 MIT 许可放出视觉语言模型 LLaDA3.0-Air-Preview（总参 124B、激活 5.5B，基于 Ling-3.2-Air）。它用块扩散并行起草多个 token、再用一次自回归推理整段校验（Self-Spec），无需外挂草稿模型；官方称通用任务端到端比同模型普通解码快 3.27 倍。权重约 233 GiB、需四卡自托管，无托管 API，速度与质量为官方分别测量、尚无独立复现，且是预览版。",
+        "why": "推测解码一直靠外挂小模型，把起草能力训进同一组权重若成立，推理加速的部署复杂度会降一档；MIT 开源让任何人都能验证这条路线。",
+        "url": "https://gpujournal.ai/story/ant-llada3-0-air-preview-open-weights-dec-30",
+        "source": "GPUJournal（核对 inclusionAI 模型卡）"
+      },
+      {
+        "category": "模型发布",
+        "title": "阿里同日发 Qwen-Image-3.5 与 Qwen-Audio-4：图像编辑与全双工语音一起上 API",
+        "summary": "阿里 12 月 30 日同日上线图像模型 Qwen-Image-3.5 与语音三件套 Qwen-Audio-4（Live 全双工对话、TTS 合成与声音复刻、ASR 转写带说话人标识）。Image-3.5 支持最多 10 张参考图、原生透明通道输出，官方称连续编辑 100 轮以上仍保持一致，1K 输出每张 0.012 美元；Audio-4 Live 起价每分钟 0.18 元，后台推理另计。两者均为闭源 API，未见可下载权重，榜单成绩为官方或第三方盲测口径。",
+        "why": "头部厂商的竞争正从文本旗舰扩散到图像、语音的成套 API 与价格战；全双工语音加后台推理的架构，可能成为实时语音产品的默认形态。",
+        "url": "https://atlas.prashish.com/daily/2026-12-30",
+        "source": "AI Atlas（引阿里官方文档与定价）"
+      },
+      {
+        "category": "开源生态",
+        "title": "月之暗面开源 Kimi-Dev-72B 编程模型：SWE-bench Verified 60.4%",
+        "summary": "月之暗面 12 月 30 日开源编程模型 Kimi-Dev-72B，权重与代码已上 Hugging Face 与 GitHub，可用 vLLM 部署。官方称其在 SWE-bench Verified 上取得 60.4%，为开源模型最高；训练用大规模强化学习，模型在 Docker 中自主修真实仓库、仅当完整测试套件通过才获得奖励。成绩为官方自报，尚无独立复现。",
+        "why": "开源编程模型直接影响开发者工具的成本结构：能本地部署、按测试通过给奖励的训练方式，是编码智能体从演示走向可靠修复的关键一步。",
+        "url": "https://todayforai.com/zh/items/art-60a5f4ca-041",
+        "source": "Today for AI（引月之暗面官方博客）"
+      },
+      {
+        "category": "行业动态",
+        "title": "美国五州州长联手提 AI 安全框架：含紧急关停权与开发者付费独立测试",
+        "summary": "新泽西、宾夕法尼亚、特拉华、弗吉尼亚、马里兰五州州长 12 月 30 日在《华盛顿邮报》联名提出共同的州级 AI 安全框架：披露迫近的安全威胁并保护吹哨人、政府可紧急遏制或关停危险系统、开发者对产品危害承担法律责任、保持人类对先进 AI 开发的控制、由开发者出资做发布前后独立测试。这仍是政策倡议、不是已生效法律，联邦层面听证也在筹备中。",
+        "why": "联邦立法迟缓时，州先行且跨州协调会直接抬高前沿实验室的合规基线；「关停权 + 责任 + 独立测试」若被任一州写入法律，都会成为全国事实标准。",
+        "url": "https://headlinesxtra.com/2026/12/30/five-democratic-governors-propose-joint-ai-safety-rules-as-states-press-for-stronger-oversight/",
+        "source": "Headlines Extra"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "intro": "今天没有新旗舰模型，信号在别处：两家前沿实验室同日披露安全事件，具身模型与国产算力各有一项落地进展，聊天应用里的智能体开始能转账了。",
     "entries": [
