@@ -1,5 +1,51 @@
 [
   {
+    "date": "2027-01-01",
+    "intro": "新年第一期：Grok 5 进入小范围测试、2.66 万亿参数的开放权重模型上线，美国两部前沿 AI 安全法今天生效；另一边，SpaceX 用 Claude 训练 Grok 的蒸馏争议被曝光，国产算力训出的 285B 模型也已开源。",
+    "entries": [
+      {
+        "category": "模型发布",
+        "title": "马斯克宣布 Grok 5 开启小范围测试，暂无公开分数与发布日期",
+        "summary": "马斯克 12 月 31 日在 X 上宣布，新 Grok 模型定名为 Grok 5，已向少数选定用户开放测试以收集问题反馈；他称该模型在部分特斯拉、SpaceX 真实工程基准上超过所有已公开的前沿模型。xAI 未公布基准名称、分数、定价或公开发布日期，也未说明测试者如何选出，公开可用的仍是 9 月发布的 Grok 4.7；它与此前讨论的 Grok 4.8 是同一模型改名还是新训练版本，尚未确认。",
+        "why": "这是 xAI 旗舰代际的正式定名与外部测试起点，但目前只有自家场景的宣称、没有可核查的评测；等公开分数和 API 上线，才能判断它是否真改变了前沿格局。",
+        "url": "https://technewslist.com/en/article/musk-grok-5-beta-select-users-2026-12-31-night",
+        "source": "TechNewsList（据马斯克 X 帖）"
+      },
+      {
+        "category": "开源生态",
+        "title": "River AI 开放 2.66 万亿参数 River-1-Base 权重：4 人约 60 天训完",
+        "summary": "xAI 联合创始人 Igor Babuschkin 创办的 River AI 12 月 31 日在 Hugging Face 放出基础模型 River-1-Base：总参 2.66 万亿、每 token 激活 528 亿，原生 100 万 token 上下文。公司称 4 人团队用 2,304 张英伟达 GB300、约 60 天、约 750 万美元算力（按其自选市场价估算）完成预训练；权重许可允许商用与微调，但衍生模型须保留 River 名称。它是未做指令微调的基座模型，完整权重约 5TB 级别，只能在数据中心集群部署，性能为官方自测、无独立复现。",
+        "why": "若效率宣称属实，极稀疏 MoE 把万亿级开放权重的训练门槛压到了小团队可及的量级，开放模型与闭源前沿的差距将更多取决于后训练而非预训练规模；但部署成本决定了它短期只属于有集群的团队。",
+        "url": "https://letsdatascience.com/news/river-ai-releases-266t-parameter-open-weight-model-river-1-b-4b1eef1c",
+        "source": "Let's Data Science（据 River AI 发布）"
+      },
+      {
+        "category": "开源生态",
+        "title": "中国电信开源 Xing4.1-Flash：8192 张昇腾 910C 训出的 285B 模型",
+        "summary": "中国电信星辰 AGI 实验室 12 月 30 日开源语义大模型 Xing4.1-Flash（12 月 31 日集中报道）：稀疏 MoE 架构，总参 285B、激活 17B，原生 100 万 token 上下文，主打智能体与编程。官方称其完全在国产算力与框架上训练，使用 8,192 张昇腾 910C 与 MindSpore，并针对昇腾的矩阵算力特点做了宽而浅的 45 层设计；权重为 Apache-2.0，仓库提供转换后的 PyTorch 格式，BF16 权重约需 8 张 80GB 显存卡。Artificial Analysis 智能指数 33 分，低于最新 DeepSeek 与 Kimi 的 Flash 模型。",
+        "why": "这是一次可核查的国产算力全栈训练样本：架构为国产芯片特性而设计、权重可下载验证。它证明数百 B 级模型能在昇腾集群上完整训出，国内训练供给对进口 GPU 的依赖又松了一档。",
+        "url": "https://www.ithome.com/1/050/221.htm",
+        "source": "IT之家"
+      },
+      {
+        "category": "行业动态",
+        "title": "纽约州与伊利诺伊州前沿 AI 安全法今天生效：透明报告、72 小时事故上报",
+        "summary": "2027 年 1 月 1 日起，美国纽约州《负责任 AI 安全与教育法》（RAISE Act）与伊利诺伊州《人工智能安全措施法》（SB 315）正式生效，与 2026 年 1 月已生效的加州 SB 53 组成三州框架。三法核心定义对齐：训练算力超过 10^26 次运算的为前沿模型，年收入超 5 亿美元的为大型前沿开发者；义务以透明为主，包括发布安全框架与模型透明报告、重大安全事故 72 小时内上报、吹哨人保护，伊利诺伊州还要求 2028 年起每年接受独立第三方合规审计。违规民事罚款最高每次 100 万美元、重复违规 300 万美元。",
+        "why": "前沿实验室的安全义务从自愿承诺变成了三州可执行的法律，且定义与罚则基本统一，实际上形成了美国的事实国家标准；2028 年的强制独立审计是下一步真正的分水岭。",
+        "url": "https://www.aei.org/research-products/report/regulating-the-frontier-how-california-new-york-and-illinois-are-governing-the-most-powerful-ai-models/",
+        "source": "AEI"
+      },
+      {
+        "category": "对齐与安全",
+        "title": "纽约时报：SpaceX 工程师曾用 Claude 输出训练 Grok，Anthropic 取得审计权",
+        "summary": "《纽约时报》12 月 30 日报道，SpaceX 工程师一年多来用 Anthropic 的 Claude 答案训练自家 Grok（蒸馏），违反 Anthropic 服务条款；一个项目原计划收集 100 万条 Claude 编程任务的逐步示例，停在约 10 万条。Anthropic 领导层 11 月投诉后，SpaceX 关停相关项目并一度切断员工（含特斯拉）Claude 访问，多数人数日内恢复，但 Grok 训练团队被永久封禁，Anthropic 还取得审计 SpaceX 模型使用情况的权利。马斯克称是他因数据争议主动切断、已迅速解决，并称涉及的编码示例量微不足道；两家公司均未发正式声明，报道未经独立核实。",
+        "why": "蒸馏是前沿竞争里最难监管的灰色地带：这次被曝光的是同行巨头之间、且双方还有巨额算力租赁关系。审计权这一处置方式，可能成为今后实验室处理蒸馏争议的模板。",
+        "url": "https://www.notebookcheck.net/SpaceX-lifted-Claude-to-train-Grok-until-Anthropic-cut-access.1492331.0.html",
+        "source": "Notebookcheck（转述纽约时报与路透社）"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "intro": "年末最后一期，信号集中在三处：机器人与多模态模型同日密集发布、开源权重把攻击能力价格打到几毛钱、美国州政府开始联手给前沿 AI 立规矩。",
     "entries": [
