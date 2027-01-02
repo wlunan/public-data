@@ -1,5 +1,59 @@
 [
   {
+    "date": "2027-01-02",
+    "intro": "元旦后的主线是信任：Anthropic 与 OpenAI 同日就数据收集失误道歉或确认，两起事件都源于用户关掉的开关没被真正执行。另一边，Grok 5 的规格与独立分数公布（后续），Agnes 开放两款多模态权重，Claude 把聊天与 Cowork 合成一个入口，中国移动则把 1.1 万张国产加速卡写进集采。",
+    "entries": [
+      {
+        "category": "模型发布",
+        "title": "后续：Grok 5 规格与独立分数公布，AA 指数 60 分、API 定价 $2/$6",
+        "summary": "SpaceX Super Intelligence（原 xAI）12 月 31 日晚正式推出 Grok 5 测试版，1 月 1 日规格与评测陆续披露：1.8 万亿参数循环 Transformer，公司称用 22 万张英伟达 GPU、11 天完成 100 万亿 token 训练，上下文约 50 万 token（正式版拟开放 100 万）。Artificial Analysis 智能指数给它 60 分（Grok 4.7 为 34 分），仅次于 Anthropic 与 OpenAI 的旗舰、高于 Gemini 4 Neon；API 标价每百万 token 输入 $2、输出 $6，测试期半价，目前仅限受邀团队与 Ultra 订阅用户，无公开发布日期，训练效率数字为公司自报。",
+        "why": "昨天只有定名与小范围测试，今天有了可核查的独立分数和价格：它把 xAI 拉回前沿第一梯队，且以明显更低的价格打编程与工程任务。循环架构在万亿参数旗舰上跑通并上榜，是这条扩容路线目前最强的证据。",
+        "url": "https://www.redeyeeagle.com/2027/01/grok-5-beta-scores-60-on-independent.html",
+        "source": "Red Eye Eagle（引 Artificial Analysis 与 SpaceXSI 发布，2027-01-01）"
+      },
+      {
+        "category": "对齐与安全",
+        "title": "Anthropic 承认 Claude 聊天标题误发第三方 Sift 两年半，工程负责人公开道歉",
+        "summary": "Anthropic 12 月 31 日在帮助中心披露、1 月 1 日由工程负责人 Rahul Patil 公开道歉：2024 年 6 月至 2026 年 12 月，网页版与桌面版 Claude（所有套餐）误将聊天、项目与 Artifacts 的标题发送给反欺诈服务商 Sift，部分页面地址可能含预填提示词，曾授权定位的移动用户在 2025 年 9 月至 2026 年 7 月间可能被收集位置。公司称完整对话未发送、Sift 未用标题训练模型，双方正在删除数据；这是继上周 Umber Finch 隐藏设备检测后一周内的第二起隐私事件，Anthropic 承诺公布隐私原则并审计全部供应商与自身数据收集。",
+        "why": "自动生成的标题常逐字复述用户提问，等于用户内容流向了第三方；且持续两年半、覆盖企业客户。两起事件叠加，考验的是前沿实验室对自家客户端与供应商数据流的实际掌控力，审计结果值得盯。",
+        "url": "https://gizmodo.com/anthropic-apologizes-for-another-privacy-mishap-while-everyones-celebrating-the-new-year-2000859371",
+        "source": "Gizmodo（引 Anthropic 帮助中心披露，2027-01-01）"
+      },
+      {
+        "category": "对齐与安全",
+        "title": "OpenAI 确认 Codex 桌面端在关闭分析后仍上传原始 Git diff，已禁用并删数据",
+        "summary": "开发者 12 月 31 日在 openai/codex 仓库 #71902 复现：Codex 桌面端即使关闭本地分析、并在账户里关掉「用我的内容改进模型」，每轮任务后仍向分析接口发送包含已修改与未跟踪文件的原始 Git diff（.gitignore 排除的文件除外），测试中含疑似凭证形状的字符串。OpenAI 负责人 Thibault Sottiaux 同日确认这是 2026 年 6 月引入的 bug——diff 处理走了另一条代码路径、漏了设置检查；功能已禁用、服务端改为直接丢弃这类事件，存量数据删除预计约 5 天，公司称关闭训练的用户数据未被用于训练。截至 1 月 1 日尚无修复版客户端，issue 仍开放。",
+        "why": "编码智能体能看到整个工作区，开关失效意味着未提交代码乃至密钥可能离开本机长达半年，且 OpenAI 不保留记录、无法告诉用户到底传了什么。用过 Codex 桌面端的人应考虑轮换曾出现在未跟踪文件里的密钥。",
+        "url": "https://www.developersdigest.tech/blog/codex-desktop-raw-git-diffs-analytics-disabled-2027",
+        "source": "Developers Digest（引 GitHub issue #71902 与 OpenAI 回应，2027-01-01）"
+      },
+      {
+        "category": "智能体与产品",
+        "title": "Claude 把 Chat 与 Cowork 合并为一个入口：描述结果，它自己选工具",
+        "summary": "Anthropic 12 月 31 日宣布（1 月 1 日集中报道）取消 Claude 里 Chat 与 Cowork 的模式切换：用户只描述想要的结果，Claude 在同一会话内自行决定直接回答还是调用 Gmail、日历、云盘、网页搜索与代码执行等工具长程干活。云端任务合上笔记本后仍可继续，涉及本地文件与桌面操作时仍需保持 Claude Desktop 开启。Pro、Max、Ultra 分阶段推送，Team/Enterprise 需管理员开启统一开关；Claude Code 仍是独立入口。",
+        "why": "这是智能体产品形态的一个节点：模式选择从用户手里移到模型判断里，聊天框变成任务编排入口。判断错了的代价（该答的去干活、该干的只聊天）会成为这类产品的新体验问题。",
+        "url": "https://www.starboxai.ai/en/insights/ai-news/2027-01-01-claude-cowork-chat-merge-agent-workflow/",
+        "source": "Starbox AI（引 Anthropic 开发者关系成员公告，2027-01-01）"
+      },
+      {
+        "category": "开源生态",
+        "title": "Agnes 3.1 Pro/Flash 开放权重：147B 与 42B 多模态 MoE，许可一宽一严",
+        "summary": "Agnes AI 12 月 31 日在 Hugging Face 放出 Agnes 3.1 Pro 与 Flash 两款多模态 MoE 权重（1 月 1 日正式宣布）：Pro 语言模型约 147B、每 token 激活 8.3B，另有 51B n-gram 表放主机内存，参考部署需 8 张 80GB 卡；Flash 约 42B、激活 4.4B，BF16 约需 84GB 显存。两者均支持图文视频输入、原生工具调用，上下文配置上限约 100 万 token（官方注明并非每个长度都测过）。Flash 为 Apache-2.0，Pro 却是 Qwen Community License 1.0，托管模型服务等商用需另行授权；所有分数为官方自测、无独立复现。",
+        "why": "又一款百 B 级多模态权重可下载验证，Flash 的 Apache-2.0 让它能直接进商用评估；但 Pro 的许可与「开放」叙事不一致，提醒选开源模型先看 LICENSE 再看参数。n-gram 表放主机内存的设计也值得做推理的人留意。",
+        "url": "https://opentools.ai/news/agnes-3-1-pro-flash-open-weights-1m-context-license-gpu",
+        "source": "OpenTools（核对 Agnes AI 模型卡，2027-01-01）"
+      },
+      {
+        "category": "行业动态",
+        "title": "中国移动集采 1.1 万张平头哥 PPU 1.5：国产加速卡进入运营商万卡级采购",
+        "summary": "中国移动 12 月 30 日发布 2027–2028 年人工智能服务器（类 CUDA 生态）集中采购资格预审公告（1 月 1 日集中报道），拟采购 1,375 台搭载阿里平头哥 PPU 1.5（真武 M890）加速卡的服务器、共 1.1 万张卡，其中 144GB 显存版 3,000 张、96GB 版 8,000 张，资金自筹且已落实，资格预审 1 月 11 日截止。这是中国移动首次单独针对平头哥芯片的集中采购，目前仍是规划数量、尚未完成采购交付。",
+        "why": "运营商是国内算力的最大买家之一，单独为国产芯片开万卡级集采，意味着国产加速卡从试点验证进入规模部署的账本；类 CUDA 生态的标注也说明迁移成本仍是这类采购的核心变量。",
+        "url": "https://www.ithome.com/1/050/796.htm",
+        "source": "IT之家（2027-01-01）"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "intro": "新年第一期：Grok 5 进入小范围测试、2.66 万亿参数的开放权重模型上线，美国两部前沿 AI 安全法今天生效；另一边，SpaceX 用 Claude 训练 Grok 的蒸馏争议被曝光，国产算力训出的 285B 模型也已开源。",
     "entries": [
